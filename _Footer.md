@@ -1,3 +1,1 @@
----
-
-© 2026 vrsarin. FlowMotion documentation.
+© 2026 @vrsarin. FlowMotion documentation.

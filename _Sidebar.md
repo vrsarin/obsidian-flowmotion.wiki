@@ -1,13 +1,13 @@
-## FlowMotion**
+# FlowMotion
 
 - [Home](Home)
 
-**Getting started**
+## Getting started**
 
 - [Getting started](Getting-Started)
 - [Your first diagram](Your-First-Diagram)
 
-**Creating diagrams**
+## Creating diagrams**
 
 - [Writing diagrams](Writing-Diagrams)
 - [Diagram types](Diagram-Types)
@@ -15,7 +15,7 @@
 - [Advanced: YAML format](Advanced-YAML-Format)
 - [Editing and help](Editing-and-Help)
 
-**Using diagrams**
+## Using diagrams**
 
 - [Playback and timing](Playback-and-Timing)
 - [Reusing diagrams](Reusing-Diagrams)
@@ -25,7 +25,10 @@
 - [Settings](Settings)
 - [Exporting diagrams](Exporting-Diagrams) (developer tool)
 
-**Help**
+## Developer Guide
+
+
+## Help
 
 - [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
 - [Known limitations](Known-Limitations)

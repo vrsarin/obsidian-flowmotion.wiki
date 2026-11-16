@@ -1,0 +1,43 @@
+# Known limitations
+
+FlowMotion 0.1.0 is an early release. This page lists what does not work yet, or does not work as well as you might expect.
+
+## Testing status
+
+- The drawing engine has been tested.
+- The Obsidian plugin has not yet been fully verified inside Obsidian. Test it in a copy of your vault before you rely on it.
+- Presentations (Reveal.js and Obsidian's core slides) have not yet been verified.
+- Mobile use has not been tested.
+
+## Diagrams
+
+- An arrow cannot point to a whole group. Point it to a node inside the group instead.
+- Feedback loops are drawn, but they animate only once.
+- Click links work only in flowcharts.
+- Notes, and `loop` or `alt` blocks, are accepted but not shown.
+- In dense diagrams, arrows can overlap.
+- Some diagram types are not supported. See [Diagram types](Diagram-Types#not-supported-yet).
+- In the YAML format, branches follow the paths you write. FlowMotion does not calculate them from data.
+
+## Size limits
+
+| Item | Limit |
+| --- | --- |
+| Nodes in a diagram | 200 |
+| Flows (arrows) in a diagram | 400 |
+| Events in a YAML diagram | 1000 |
+| Length of a label | 120 characters |
+| Duration of one step (`%% @duration` or `duration`) | 60000 ms |
+| Elements in a storyboard | 300 |
+| Length of a storyboard beat (`ms`) | 200 to 60000 ms |
+| Length of a storyboard beat, default (`speed`) | 300 to 20000 ms |
+
+A diagram that goes over a limit shows an error. Split a large diagram into two or more smaller ones.
+
+## Installation
+
+- The current release is installed from its source package. It needs Node.js and a build step, as described in [Getting started](Getting-Started).
+
+## Reporting a problem
+
+If you find a problem that is not listed here, see [Troubleshooting and FAQ](Troubleshooting-and-FAQ).

@@ -1,35 +1,48 @@
 # Exporting diagrams
 
-> **Note:** This is a developer tool. It is not in the FlowMotion plugin, and you cannot use it from Obsidian. Use it only if you work with the FlowMotion source code.
+The export writes diagrams as files that open in a web browser, outside Obsidian. It is a developer tool. It is not in the plugin, and you cannot use it from Obsidian. Use it to check the renderer, or to produce files for a document.
 
-FlowMotion can write diagrams as files that open in a web browser, outside Obsidian. The export creates three kinds of file:
+## Output formats
 
-- **Animated SVG**: a picture that moves when you open it. There is a light version and a dark version.
-- **Static SVG**: a picture with no movement, for documents and print.
-- **HTML pages**: a page that shows several diagrams with their playback controls.
+The functions are in `src/export/html.ts`:
+
+| Function | Output | Notes |
+| --- | --- | --- |
+| `animatedSvg(model, theme)` | An SVG that animates by itself | Uses SMIL, so the theme must use literal colours. `theme` is `light` or `dark` |
+| `staticSvg(model, theme, at)` | An SVG with no movement | `at` is the time shown. The default is the idle state, before anything runs |
+| `standaloneHtml(models, runtimeJs, css, title, theme)` | One HTML page with the controls | Embeds the runtime bundle (`dist/flowmotion-runtime.js`) and the stylesheet |
 
 ## Create the example files
 
-1. Open a terminal in the FlowMotion folder.
-2. Type `npm run examples` and press Enter.
-3. Open the `out` folder. It now contains the exported files.
+The script `scripts/build-examples.ts` exports five YAML examples: `retain-poc`, `retain`, `recall`, `reflect`, and `hindsight-retain`. The last one is a storyboard.
 
-The script exports the example diagrams in the `examples` folder. Each diagram gets its own files:
+1. Run `npm run build` first. The script reads `dist/flowmotion-runtime.js` and `styles.css`, so the build must have run.
+2. Run `npm run examples`.
+3. Open the `out` folder.
+
+The script writes the following files:
 
 | File | What it is |
 | --- | --- |
-| `<name>.animated.svg` | The animated diagram, light version |
-| `<name>.animated.dark.svg` | The animated diagram, dark version |
-| `<name>.static.svg` | The diagram without movement |
-| `preview.html` | A page that shows all the example diagrams |
-| `hindsight.html` | A page that shows the storyboard example |
+| `out/<name>.animated.svg` | The animated diagram, light theme |
+| `out/<name>.animated.dark.svg` | The animated diagram, dark theme |
+| `out/<name>.static.svg` | The diagram with no movement |
+| `out/preview.html` | One page with the five examples and their controls |
+| `out/hindsight.html` | One page with only the `hindsight-retain` storyboard |
 
-## Use the files
+The `out` folder is created when it does not exist. The files are overwritten on each run.
 
-- Open an animated SVG in a web browser to watch it.
-- Use a static SVG in a document, or to print a diagram.
-- Open an HTML page in a web browser to view the diagrams with their controls.
+## Export one file
+
+`scripts/render-one.ts` writes the static SVG for a single source file:
+
+```text
+npx tsx scripts/render-one.ts <source file> <output file> [theme]
+```
+
+The source can be any input format that `buildModel` accepts. The theme is optional. Use it to check a new diagram before you add it to the examples.
 
 ## Related pages
 
-- [Known limitations](Known-Limitations).
+- [Testing and examples](Developer-Testing-and-Examples)
+- [Rendering and playback](Developer-Rendering-and-Playback)

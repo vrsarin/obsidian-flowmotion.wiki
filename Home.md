@@ -18,4 +18,4 @@ FlowMotion turns a short text description of a system, a process, or a flow of d
 
 ## Current status
 
-FlowMotion is in its early release, version 0.1.0. The drawing engine has been tested. The Obsidian plugin has not yet been fully verified inside Obsidian. Test FlowMotion in a copy of your vault before you rely on it for important notes. The [Known limitations](Known-Limitations) page lists what does not work yet.
+FlowMotion is in its early release, version 0.1.0. The drawing engine has been tested. The Obsidian plugin is tested by hand in a test vault, and automated tests do not cover it. Test FlowMotion in a copy of your vault before you rely on it for important notes. The [Known limitations](Known-Limitations) page lists what does not work yet.

@@ -2,12 +2,14 @@
 
 - [Home](Home)
 
-## Getting started**
+## User Guide
+
+### Getting started
 
 - [Getting started](Getting-Started)
 - [Your first diagram](Your-First-Diagram)
 
-## Creating diagrams**
+### Creating diagrams
 
 - [Writing diagrams](Writing-Diagrams)
 - [Diagram types](Diagram-Types)
@@ -15,7 +17,7 @@
 - [Advanced: YAML format](Advanced-YAML-Format)
 - [Editing and help](Editing-and-Help)
 
-## Using diagrams**
+### Using diagrams
 
 - [Playback and timing](Playback-and-Timing)
 - [Reusing diagrams](Reusing-Diagrams)
@@ -23,10 +25,25 @@
 - [draw.io drawings](Drawio-Drawings)
 - [Presentations](Presentations)
 - [Settings](Settings)
-- [Exporting diagrams](Exporting-Diagrams) (developer tool)
 
 ## Developer Guide
 
+### Setup and build
+
+- [Setup and build](Developer-Setup)
+
+### Architecture
+
+- [Architecture](Developer-Architecture)
+- [Input formats](Developer-Input-Formats)
+- [Schema and validation](Developer-Schema-and-Validation)
+- [Rendering and playback](Developer-Rendering-and-Playback)
+- [Obsidian plugin](Developer-Obsidian-Plugin)
+
+### Testing and examples
+
+- [Testing and examples](Developer-Testing-and-Examples)
+- [Exporting diagrams](Exporting-Diagrams)
 
 ## Help
 

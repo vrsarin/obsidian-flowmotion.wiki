@@ -5,7 +5,7 @@ FlowMotion 0.1.0 is an early release. This page lists what does not work yet, or
 ## Testing status
 
 - The drawing engine has been tested.
-- The Obsidian plugin has not yet been fully verified inside Obsidian. Test it in a copy of your vault before you rely on it.
+- Automated tests do not cover the Obsidian plugin. It is tested by hand in a test vault. Test it in a copy of your vault before you rely on it.
 - Presentations (Reveal.js and Obsidian's core slides) have not yet been verified.
 - Mobile use has not been tested.
 

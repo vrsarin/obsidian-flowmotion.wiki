@@ -28,7 +28,36 @@ Change the screen mode, or set `height` or `width`. See [Appearance and backgrou
 
 ### The draw.io editor says it is not installed
 
-The copy of FlowMotion you use does not include the draw.io editor. Ask the person who set up FlowMotion to add it. See [draw.io drawings](Drawio-Drawings).
+Download the optional add-on zip, extract its contents into the plugin folder, and enable **draw.io editor** in FlowMotion settings. Check for `<vault>/.obsidian/plugins/flowmotion/drawio/index.html`, then reopen the drawing. See [Settings](Settings#optional-add-ons).
+
+### The diagram editor is a plain text box
+
+This is the default when **Code editor** is off or unavailable. For Monaco syntax help, install the add-on's `monaco.js`, enable **Code editor**, and reopen the editor. Monaco requires desktop Obsidian. Live preview and note-source language support do not depend on Monaco.
+
+### An add-on says "Status: unknown."
+
+FlowMotion could not check the add-on files. Open Obsidian's developer console for the logged error. Check access to the plugin folder, then reopen settings.
+
+### E2E setup fails on macOS with `xattr -cr`
+
+Obsidian's installer setup needs Apple's `/usr/bin/xattr`. Python can install a different `xattr` earlier in `PATH`; that version rejects `-r`.
+
+The current `wdio.conf.mts` prioritizes `/usr/bin` for macOS test processes. Update to the current configuration and rerun `make test-e2e`. The single-worker configuration inherits the same fix. No Python uninstall or system-wide shell change is required.
+
+If the error persists, compare the selected executables:
+
+```text
+which -a xattr
+/usr/bin/xattr -h
+```
+
+### E2E tests cannot find settings controls
+
+Newer desktop versions can put Settings in a separate window. The E2E helpers switch to that window before querying controls. Dropdown selectors also exclude Obsidian's hidden `.is-measuring` copy.
+
+If a custom test hangs while updating add-on status, check whether it calls `setting.setDesc()` asynchronously during rendering. The plugin updates `descEl.textContent` instead to avoid a re-render loop. See [Obsidian plugin](Developer-Obsidian-Plugin#optional-add-ons).
+
+For test commands, version coverage, and Linux setup, see [Testing and examples](Developer-Testing-and-Examples).
 
 ### The installation commands fail
 
@@ -41,6 +70,8 @@ The copy of FlowMotion you use does not include the draw.io editor. Ask the pers
 ### Does FlowMotion need an internet connection?
 
 No. FlowMotion works offline. It does not need an account, and it does not send your diagrams to a cloud service.
+
+Downloading releases, fetching draw.io source, and initial E2E installer setup need a connection. The plugin itself does not fetch add-on code.
 
 ### Is FlowMotion a desktop-only plugin?
 

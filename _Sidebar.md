@@ -31,6 +31,7 @@
 ### Setup and build
 
 - [Setup and build](Developer-Setup)
+- [Releases and CI](Developer-Releases-and-CI)
 
 ### Architecture
 

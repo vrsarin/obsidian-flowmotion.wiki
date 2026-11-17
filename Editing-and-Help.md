@@ -1,6 +1,8 @@
 # Editing and help
 
-FlowMotion has a full editor for diagram text. It checks your work as you type, suggests words to complete, and shows a live preview.
+FlowMotion edits diagram text with a live preview. By default, it uses a plain text box. The optional **Code editor** add-on adds Monaco's syntax checks, suggestions, and navigation.
+
+Install the add-on files and enable **Code editor** under **Settings**, then **FlowMotion**. See [Settings](Settings#optional-add-ons). Close and reopen an existing editor after changing the toggle.
 
 ## Open the editor
 
@@ -10,9 +12,11 @@ Use any of these methods:
 - Open a `.flow` file. It opens in the editor.
 - Right-click a note and select **Add FlowMotion diagram**. Then choose **Inline diagram** or **Diagram file (.flow)**.
 
-The editor loads only while you use it, and it closes when you leave.
+The Monaco add-on loads only when an editor needs it and is released after the last editor closes.
 
-## Features
+## Code-editor add-on features
+
+These features require the enabled, installed Monaco add-on on desktop. The plain text editor still supports changing source and viewing its live preview, but has no Monaco syntax help or formatting.
 
 - **Live checks**: Errors and warnings appear as you type. Each error shows the line where it occurs.
 - **Suggestions**: Press **Ctrl+Space** to see keywords, shapes, and settings.
@@ -27,6 +31,8 @@ The editor loads only while you use it, and it closes when you leave.
 ## Format a diagram in a note
 
 In a note's source view, a `flowmotion` block gets error marks, hover help, and suggestions. You can also format the block.
+
+This note-source support does not require the Monaco add-on.
 
 - Run the command **Format FlowMotion diagram block**.
 - If the block has errors, or it is already formatted, FlowMotion shows the message: **nothing to format**.

@@ -5,7 +5,7 @@ This page explains how to install FlowMotion in your Obsidian vault and confirm 
 ## What you need
 
 - **Obsidian**, version 1.4.0 or later. Download it from [obsidian.md](https://obsidian.md).
-- **Node.js**, LTS version. Download it from [nodejs.org](https://nodejs.org). You need it only to build and install FlowMotion.
+- **Node.js**, a current Node 22 or 24 release. Download it from [nodejs.org](https://nodejs.org). You need it only for the source-build steps below.
 - **A vault**, which is the folder that holds your notes.
 
 ## Install FlowMotion
@@ -51,19 +51,21 @@ This page explains how to install FlowMotion in your Obsidian vault and confirm 
 
 If the diagram moves, FlowMotion is working. If it does not, see [Troubleshooting and FAQ](Troubleshooting-and-FAQ).
 
-## Add the draw.io editor (optional)
+## Add optional editors
 
-Skip this step if you do not need draw.io drawings. Without it, FlowMotion still works for text, YAML, and storyboard diagrams.
+The draw.io editor and Monaco code editor are optional and off by default. Without them, text, YAML, and storyboard diagrams still work, with plain text editing and live preview.
 
-To use draw.io drawings, add the draw.io editor before you build FlowMotion:
+1. Download `flowmotion-addons.zip` from the [FlowMotion releases](https://github.com/vrsarin/obsidian-flowmotion/releases).
+2. Extract its contents into `<vault>/.obsidian/plugins/flowmotion/`.
+3. Open **Settings**, then **FlowMotion**.
+4. Turn on **draw.io editor**, **Code editor**, or both.
+5. Reopen the drawing or editor.
 
-1. Make sure **Git** is installed. Type `git --version` in the terminal to check.
-2. In the FlowMotion folder, type `npm run fetch-drawio` and press Enter. This needs an internet connection the first time only.
-3. Then type `npm run build` and press Enter, and install FlowMotion again, as described above.
+The plugin never downloads these files itself. See [Settings](Settings#optional-add-ons) for the expected folder layout and status messages.
 
-If you see **The draw.io editor is not installed** in a note, this step was not done. See [draw.io drawings](Drawio-Drawings).
+If you build from source, `npm run build` already builds the code-editor file. To include draw.io locally, install Git, run `npm run fetch-drawio`, and run the install command again. You still need to enable each add-on in settings.
 
-> **Note:** draw.io drawings need the desktop version of Obsidian.
+> **Note:** Both optional editors require desktop Obsidian. See [draw.io drawings](Drawio-Drawings) for drawing workflows.
 
 ## Update FlowMotion
 

@@ -53,7 +53,7 @@ The current app-version matrix is **1.4.5**, **1.15.1**, and **latest**, with up
 | `e2e/specs/smoke.e2e.ts` | Loading the plugin and rendering a note's `flowmotion` block as SVG |
 | `e2e/specs/settings.e2e.ts` | Settings layout, defaults, toggles, dropdowns, add-on status/notices, saving to disk, restart persistence, and retrying partially written JSON |
 
-Tests use copies of `e2e/vaults/simple`, not your personal vault. Settings tests remove the copied draw.io entry file and stage the built `monaco.js` to keep add-on checks predictable. The installed-draw.io test uses a minimal entry file; it does not exercise the full draw.io editor.
+Tests use copies of `e2e/vaults/simple`, not your personal vault. Settings tests download and delete the draw.io add-on for real, so they need a network connection. A separate test mounts the bundled Monaco editor in Obsidian. The tests do not exercise the full draw.io editor.
 
 For a settings-only run on the latest app, build first and use the committed single-worker configuration:
 
@@ -87,7 +87,7 @@ npm run test:e2e -- --spec ./e2e/specs/settings.e2e.ts
 
 - Automated desktop coverage is limited to the cases above. Check editor interactions, the full draw.io editor, and other plugin changes in a [test vault](Developer-Setup#installing-into-a-test-vault).
 - The look of the output is not checked by the tests. Check it with the example files, below.
-- Mobile use is not tested.
+- Mobile is not supported (the plugin is desktop-only).
 
 ## Example files
 

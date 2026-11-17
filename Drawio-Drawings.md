@@ -11,7 +11,7 @@ Use these file names so that FlowMotion recognises the drawing.
 
 ## Create a draw.io file
 
-Install the optional add-on and turn on **draw.io editor** first. See [Settings](Settings#optional-add-ons). Creating and editing drawings requires desktop Obsidian.
+Turn on **draw.io editor** first; FlowMotion downloads the add-on when you do. See [Settings](Settings#optional-add-ons). Creating and editing drawings requires desktop Obsidian.
 
 1. Run the command **New draw.io diagram (.drawio.flow file)** from the command palette. Or right-click a folder and select **New draw.io diagram**.
 2. Draw your diagram in the editor that opens inside Obsidian.
@@ -38,6 +38,6 @@ The drawing sits on a background sheet. You can choose the sheet in the settings
 
 If the editor is off, turn on **draw.io editor** in FlowMotion settings. The command for creating a new draw.io file also checks this setting.
 
-If you see **The draw.io add-on is not installed**, download `flowmotion-addons.zip` from the [releases](https://github.com/vrsarin/obsidian-flowmotion/releases). Copy its contents into the plugin folder, then reopen the drawing. Rebuilding the core plugin is not required.
+If you see **The draw.io add-on is not installed**, turn **draw.io editor** off and on again in FlowMotion settings to download it, then reopen the drawing.
 
 If you see **Could not start the local draw.io server**, the built-in draw.io helper did not start. See [Troubleshooting and FAQ](Troubleshooting-and-FAQ) for what to check.

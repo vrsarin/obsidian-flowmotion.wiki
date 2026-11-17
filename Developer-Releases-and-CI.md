@@ -11,7 +11,7 @@ make release-build
 make release-check TAG=0.1.0
 ```
 
-Replace `0.1.0` with the intended version. `make release-build` runs `npm ci`, fetches the draw.io editor, builds the plugin and Monaco, and packages the add-ons. Fetching draw.io needs Git and network access; packaging needs `zip`.
+Replace `0.1.0` with the intended version. `make release-build` runs `npm ci` and builds the plugin. Monaco is bundled into `main.js`; draw.io is not built or published.
 
 The files published by the release workflow are:
 
@@ -20,9 +20,8 @@ The files published by the release workflow are:
 | `dist/plugin/main.js` | Core Obsidian plugin |
 | `dist/plugin/manifest.json` | Plugin metadata and minimum Obsidian version |
 | `dist/plugin/styles.css` | Plugin styles |
-| `dist/addons/flowmotion-addons.zip` | Optional draw.io editor and `monaco.js`, with installation instructions |
 
-Users extract the add-on zip into their plugin folder and enable each feature in settings. The core release files do not include the optional editors. Local `npm run install-plugin` copies all of `dist/plugin`, so a development install can include add-ons already built or fetched there.
+Users turn on **draw.io editor** in settings, and the plugin downloads draw.io from the upstream GitHub release. The release files do not include it. The tag must be plain semver such as `1.0.0` and must equal the `manifest.json` version.
 
 ## Version and artifact checks
 

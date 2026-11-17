@@ -28,13 +28,13 @@ Change the screen mode, or set `height` or `width`. See [Appearance and backgrou
 
 ### The draw.io editor says it is not installed
 
-Download the optional add-on zip, extract its contents into the plugin folder, and enable **draw.io editor** in FlowMotion settings. Check for `<vault>/.obsidian/plugins/flowmotion/drawio/index.html`, then reopen the drawing. See [Settings](Settings#optional-add-ons).
+Turn **draw.io editor** off and on again in FlowMotion settings to download the add-on, then reopen the drawing. If the download fails, the notice names the reason (for example, no network). Check for `<vault>/.obsidian/plugins/flowmotion/drawio/index.html`, then reopen the drawing. See [Settings](Settings#optional-add-ons).
 
 ### The diagram editor is a plain text box
 
-This is the default when **Code editor** is off or unavailable. For Monaco syntax help, install the add-on's `monaco.js`, enable **Code editor**, and reopen the editor. Monaco requires desktop Obsidian. Live preview and note-source language support do not depend on Monaco.
+This is the default when **Code editor** is off. For Monaco syntax help, enable **Code editor** and reopen the editor. Nothing needs downloading. Monaco requires desktop Obsidian. Live preview and note-source language support do not depend on Monaco.
 
-### An add-on says "Status: unknown."
+### The draw.io add-on says "Status: unknown."
 
 FlowMotion could not check the add-on files. Open Obsidian's developer console for the logged error. Check access to the plugin folder, then reopen settings.
 
@@ -69,13 +69,13 @@ For test commands, version coverage, and Linux setup, see [Testing and examples]
 
 ### Does FlowMotion need an internet connection?
 
-No. FlowMotion works offline. It does not need an account, and it does not send your diagrams to a cloud service.
+Only to install the draw.io add-on. Diagrams, storyboards and the Monaco code editor work offline. FlowMotion does not need an account, and it does not send your diagrams to a cloud service.
 
-Downloading releases, fetching draw.io source, and initial E2E installer setup need a connection. The plugin itself does not fetch add-on code.
+Turning on **draw.io editor** downloads the add-on from the draw.io GitHub releases. After that it works offline.
 
 ### Is FlowMotion a desktop-only plugin?
 
-FlowMotion is not marked as desktop-only. We have not yet tested it on mobile devices, so use it on a desktop for now.
+Yes. `manifest.json` sets `isDesktopOnly` to `true`, and the code editor and draw.io editor need desktop Obsidian.
 
 ### Can I use FlowMotion in Obsidian's presentations?
 

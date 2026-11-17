@@ -32,7 +32,7 @@ source text
 | `src/render/` | SVG output, the frame at a given time, row stacking, and the colour theme |
 | `src/runtime/` | The `Player` (deterministic playback), the mount function with its controls, and the browser entry point |
 | `src/export/` | Standalone SVG and HTML output |
-| `src/monaco/` | Editor support: snippets and the Monaco entry point |
+| `src/monaco/` | Editor support: snippets and the Monaco glue (language providers, theme). Monaco itself is bundled into `main.js` |
 | `src/obsidian/` | The Obsidian plugin: commands, views, dialogs, note language support, and the draw.io helper server |
 
 ## Design rules

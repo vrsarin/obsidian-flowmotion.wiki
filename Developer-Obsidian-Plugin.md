@@ -16,7 +16,7 @@ On load, the plugin registers:
 - **Context menu** entries, for notes, folders, and files.
 - **Settings tab**, `FlowMotionSettings`.
 
-On unload, the plugin clears its cache, disposes the Monaco loader, and stops the draw.io server.
+On unload, the plugin clears its cache, disposes the Monaco loader (including its injected styles), and stops the draw.io server.
 
 ## Settings
 
@@ -28,8 +28,8 @@ The settings are stored with `loadData` and `saveData`. The defaults are:
 | `speed` | `1` | Used when the diagram's speed is 1. Only 0.5, 1, and 2 are offered in the settings tab |
 | `paperLight` | `light` | The draw.io sheet in a light theme |
 | `paperDark` | `dark` | The draw.io sheet in a dark theme |
-| `drawioEnabled` | `false` | Enables the optional desktop draw.io editor |
-| `codeEditor` | `false` | Enables the optional Monaco code editor |
+| `drawioEnabled` | `false` | Enables the draw.io add-on. Turning it on downloads it |
+| `codeEditor` | `false` | Uses the built-in Monaco code editor |
 
 A diagram's own `animation.speed` is used when it is not 1. Otherwise the setting applies. The `backdrop` of a draw.io drawing is merged with the setting for the current theme, unless the diagram sets `paper` itself.
 
@@ -37,13 +37,13 @@ A diagram's own `animation.speed` is used when it is not 1. Otherwise the settin
 
 The **Playback controls** row is explanatory text, not a vault-wide toggle. Controls are hidden by default; the diagram's gear button or `controls: true` shows them.
 
-### Optional add-ons
+### The draw.io add-on
 
-`addons.ts` checks for `drawio/index.html` and `monaco.js` under the plugin directory. Settings show installed/not installed status. Failed checks are logged and show unknown status. Enabling a missing add-on saves the enabled preference and shows a notice with the release-download link.
+`addons.ts` describes the draw.io add-on. To resolve a download it reads `https://raw.githubusercontent.com/jgraph/drawio/dev/VERSION`, then takes `draw.war` from the matching release on GitHub. It also fetches `LICENSE` from the same tag. `addon-installer.ts` downloads over https only, follows up to five redirects, and reads the war with `zip.ts`. It keeps only the files the embedded editor loads (the `DRAWIO_FILES` pattern, about 42 MB), writes them to `drawio.installing`, and renames that folder to `drawio` after the check for `index.html` passes. The download is not checksum-verified.
+
+Turning the toggle on installs the add-on when its files are missing. Turning it off stops the server and deletes the folder. If the download fails, the toggle returns to off and a notice shows the reason. Settings show installed, not installed, or unknown status.
 
 Async status updates write to `setting.descEl.textContent`. Do not replace these with `setting.setDesc()`: that update triggers repeated declarative re-rendering and can hang the settings window.
-
-The plugin does not fetch add-on code. Users copy files from `flowmotion-addons.zip` into the plugin directory and enable the desired feature. See [Settings](Settings#optional-add-ons).
 
 ## Files and their views
 
@@ -55,23 +55,25 @@ The plugin does not fetch add-on code. Users copy files from `flowmotion-addons.
 | `file-dialog.ts` | Add-file dialog | The dialog that adds a diagram file to a note. It has the tabs **Use existing** and **Create new**, and it rejects the characters `\ / : * ? " < > \| # ^ [ ]` |
 | `language.ts` | Note support | Diagnostics, hover help, quick fixes, and formatting for the `flowmotion` blocks in a note |
 | `drawio-pane.ts` | draw.io pane | Hosts the draw.io editor. Creates a new file from an empty draw.io SVG |
-| `drawio-server.ts` | `DrawioServer` | Serves the installed draw.io add-on folder |
-| `monaco-loader.ts` | Loader | Loads the installed `monaco.js` through Node's module loader; releases it when the last editor closes |
-| `addons.ts` | Add-on detection | Release-download URL and installed-file checks for both add-ons |
+| `static-server.ts` | `StaticServer` | Serves the installed draw.io add-on folder on loopback |
+| `monaco-loader.ts` | Loader | Loads the bundled Monaco with dynamic `import()` on first use; releases it when the last editor closes |
+| `addons.ts` | Add-on spec | Where draw.io comes from and which files to keep, plus the installed-file check |
+| `addon-installer.ts` | Installer | Downloads and unpacks an add-on into the plugin folder, or deletes it |
+| `zip.ts` | Zip reader | Reads the `draw.war` archive |
 
 ## The draw.io server
 
-`DrawioServer` listens on `127.0.0.1`, on a random port. It answers `GET` requests only, and it never serves a file outside the installed draw.io folder. The plugin stops it on unload.
+`StaticServer` listens on `127.0.0.1`, on a random port. It answers `GET` requests only, and it never serves a file outside the installed draw.io folder. The plugin stops it on unload.
 
-The draw.io editor is desktop-only, because the server needs the Node.js HTTP module. The manifest sets `isDesktopOnly` to `false`, so the other parts of the plugin still load on mobile. The mobile behaviour has not been tested.
+The plugin is desktop-only: the manifest sets `isDesktopOnly` to `true`. The draw.io server and the downloader use Node modules.
 
-If draw.io is disabled, opening a drawing explains how to turn it on. If its files are missing, the pane shows a release-download link. Creating a new draw.io file also requires the toggle to be on.
+If draw.io is disabled, opening a drawing explains how to turn it on. If its files are missing, the pane says to turn the add-on off and on again to download it. Creating a new draw.io file also requires the toggle to be on.
 
 ## Code-editor loading and fallback
 
-Monaco is an optional desktop CommonJS add-on, not part of the core plugin release files. Its CSS is embedded in `monaco.js`. The loader acquires it on demand, reference-counts open editors, and removes its CSS, widgets, and module-cache entry when the last editor closes.
+Monaco is bundled into `main.js`. `scripts/build.mjs` turns each Monaco stylesheet into a module that adds a `<style data-flowmotion-monaco>` element, and inlines the font. `MonacoLoader` loads Monaco with dynamic `import()` the first time an editor opens, reference-counts open editors, and removes its widgets when the last editor closes. The plugin removes the injected styles on unload. Browsers cannot unload ES modules, so the code stays in memory until Obsidian restarts or the plugin reloads.
 
-When the toggle is off, the add-on is absent, or the device cannot run it, `EditorPane` uses a plain text box with the same source and live preview. Missing enabled add-ons show an explanatory message. Monaco-specific syntax help and formatting require the add-on. Language support inside a note's `flowmotion` block remains available independently.
+When the **Code editor** toggle is off, `EditorPane` uses a plain text box with the same source and live preview. Monaco-specific syntax help and formatting need the toggle on. Language support inside a note's `flowmotion` block is independent.
 
 ## Note support
 

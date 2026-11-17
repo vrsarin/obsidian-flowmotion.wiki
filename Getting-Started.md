@@ -51,21 +51,18 @@ This page explains how to install FlowMotion in your Obsidian vault and confirm 
 
 If the diagram moves, FlowMotion is working. If it does not, see [Troubleshooting and FAQ](Troubleshooting-and-FAQ).
 
-## Add optional editors
+## Add the draw.io editor
 
-The draw.io editor and Monaco code editor are optional and off by default. Without them, text, YAML, and storyboard diagrams still work, with plain text editing and live preview.
+The draw.io editor is optional and off by default. Without it, text, YAML, and storyboard diagrams still work. The Monaco code editor is built in; turn it on with **Code editor** in settings.
 
-1. Download `flowmotion-addons.zip` from the [FlowMotion releases](https://github.com/vrsarin/obsidian-flowmotion/releases).
-2. Extract its contents into `<vault>/.obsidian/plugins/flowmotion/`.
-3. Open **Settings**, then **FlowMotion**.
-4. Turn on **draw.io editor**, **Code editor**, or both.
-5. Reopen the drawing or editor.
+1. Open **Settings**, then **FlowMotion**.
+2. Turn on **draw.io editor**.
+3. Wait for the notice that the add-on is installed. FlowMotion downloads it from the draw.io GitHub releases, so you need a network connection once.
+4. Reopen the drawing.
 
-The plugin never downloads these files itself. See [Settings](Settings#optional-add-ons) for the expected folder layout and status messages.
+Turn the toggle off to delete the files. See [Settings](Settings#optional-add-ons) for status messages.
 
-If you build from source, `npm run build` already builds the code-editor file. To include draw.io locally, install Git, run `npm run fetch-drawio`, and run the install command again. You still need to enable each add-on in settings.
-
-> **Note:** Both optional editors require desktop Obsidian. See [draw.io drawings](Drawio-Drawings) for drawing workflows.
+> **Note:** FlowMotion is a desktop-only plugin. See [draw.io drawings](Drawio-Drawings) for drawing workflows.
 
 ## Update FlowMotion
 

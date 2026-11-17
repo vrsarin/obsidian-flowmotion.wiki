@@ -6,9 +6,9 @@ FlowMotion 0.1.0 is an early release. This page lists what does not work yet, or
 
 - The drawing engine has been tested.
 - Automated desktop tests cover plugin loading, SVG rendering, settings, add-on status/notices, and restart persistence. The matrix includes Obsidian 1.4.5, 1.15.1, and latest.
-- Full draw.io editing and Monaco interactions still need manual checks. The add-on status tests do not run the full optional editors.
+- Full draw.io editing and Monaco interactions still need manual checks. The tests download draw.io and mount Monaco, but they do not drive the full editors.
 - Presentations (Reveal.js and Obsidian's core slides) have not yet been verified.
-- Mobile use has not been tested.
+- FlowMotion is desktop-only (`isDesktopOnly` is `true`).
 
 ## Diagrams
 
@@ -38,7 +38,7 @@ A diagram that goes over a limit shows an error. Split a large diagram into two 
 ## Installation
 
 - The current release is installed from its source package. It needs Node.js and a build step, as described in [Getting started](Getting-Started).
-- Optional editors are separate downloads and default to off. Both require desktop Obsidian; the core text editor has a plain text fallback. See [Settings](Settings#optional-add-ons).
+- The draw.io editor is a runtime download that defaults to off. Monaco is built in and turned on with **Code editor**. Both need desktop Obsidian; the text editor is the fallback. See [Settings](Settings#optional-add-ons).
 
 ## Reporting a problem
 

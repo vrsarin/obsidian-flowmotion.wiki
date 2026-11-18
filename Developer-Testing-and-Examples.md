@@ -18,20 +18,20 @@ npm run typecheck
 
 ## Test files
 
-| File | What it covers |
-| --- | --- |
-| `test/core.test.ts` | The YAML parser (examples, malformed input, unknown references, cycles, limits) and the scheduler (order, determinism, parallel branches, branch selection) |
-| `test/text.test.ts` | The text format: Mermaid flowchart and sequence syntax, PlantUML, `%% @` directives, line numbers in errors, and the linter |
-| `test/kinds.test.ts` | Activity, state, class, ER, and mind map diagrams, and the static rendering of every kind |
-| `test/static.test.ts` | Text and YAML features: shapes, line styles, nested subgraphs, `classDef` and `style` precedence, unsafe colours, and layout |
-| `test/story.test.ts` | The hindsight storyboard: beats, captions, rows, the static and animated output, and the header and footer options |
-| `test/schema.test.ts` | The editor lint (misspelled keys, enum values, references, YAML syntax, storyboards) and completion |
-| `test/render.test.ts` | Layout without overlap, packets inside the view box, id namespacing for several diagrams, escaping, and declarative animation for SVG export |
-| `test/drawio.test.ts` | Importing draw.io files (plain, compressed, and SVG), the editor glue, and the overlay on a draw.io SVG |
-| `test/runtime.test.ts` | Mounting and destroying a diagram with standard DOM APIs |
-| `test/plugin-load.test.ts` | Plugin load/unload and opening settings with the test Obsidian API |
-| `test/settings.test.ts` | Settings definitions, add-on toggles, unavailable-file notices, failed status checks, and numeric speed persistence |
-| `test/release.test.ts` | Release-tag, manifest, version-map, and required-artifact validation |
+| File                       | What it covers                                                                                                                                              |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `test/core.test.ts`        | The YAML parser (examples, malformed input, unknown references, cycles, limits) and the scheduler (order, determinism, parallel branches, branch selection) |
+| `test/text.test.ts`        | The text format: Mermaid flowchart and sequence syntax, PlantUML, `%% @` directives, line numbers in errors, and the linter                                 |
+| `test/kinds.test.ts`       | Activity, state, class, ER, and mind map diagrams, and the static rendering of every kind                                                                   |
+| `test/static.test.ts`      | Text and YAML features: shapes, line styles, nested subgraphs, `classDef` and `style` precedence, unsafe colours, and layout                                |
+| `test/story.test.ts`       | The hindsight storyboard: beats, captions, rows, the static and animated output, and the header and footer options                                          |
+| `test/schema.test.ts`      | The editor lint (misspelled keys, enum values, references, YAML syntax, storyboards) and completion                                                         |
+| `test/render.test.ts`      | Layout without overlap, packets inside the view box, id namespacing for several diagrams, escaping, and declarative animation for SVG export                |
+| `test/drawio.test.ts`      | Importing draw.io files (plain, compressed, and SVG), the editor glue, and the overlay on a draw.io SVG                                                     |
+| `test/runtime.test.ts`     | Mounting and destroying a diagram with standard DOM APIs                                                                                                    |
+| `test/plugin-load.test.ts` | Plugin load/unload and opening settings with the test Obsidian API                                                                                          |
+| `test/settings.test.ts`    | Settings definitions, add-on toggles, unavailable-file notices, failed status checks, and numeric speed persistence                                         |
+| `test/release.test.ts`     | Release-tag, manifest, version-map, and required-artifact validation                                                                                        |
 
 The draw.io tests use two fixtures in `test/fixtures/`: `devops.drawio` (an `mxfile` document) and `devops-saved.drawio.svg` (the same drawing saved as an SVG).
 
@@ -48,12 +48,12 @@ These are equivalent. Each builds the plugin, then runs `wdio.conf.mts` with `wd
 
 The current app-version matrix is **1.4.5**, **1.15.1**, and **latest**, with up to two concurrent workers. Each entry requests installer version `latest`; the launcher resolves that request for the chosen app version. A pinned version and `latest` can resolve to the same release. The 1.4.5 entry exercises the oldest stable release tested by this suite; the manifest minimum remains 1.4.0.
 
-| Spec | What it covers |
-| --- | --- |
-| `e2e/specs/smoke.e2e.ts` | Loading the plugin and rendering a note's `flowmotion` block as SVG |
+| Spec                        | What it covers                                                                                                                                 |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `e2e/specs/smoke.e2e.ts`    | Loading the plugin and rendering a note's `flowmotion` block as SVG                                                                            |
 | `e2e/specs/settings.e2e.ts` | Settings layout, defaults, toggles, dropdowns, add-on status/notices, saving to disk, restart persistence, and retrying partially written JSON |
 
-Tests use copies of `e2e/vaults/simple`, not your personal vault. Settings tests download and delete the draw.io add-on for real, so they need a network connection. A separate test mounts the bundled Monaco editor in Obsidian. The tests do not exercise the full draw.io editor.
+Tests use copies of `e2e/vaults/simple`, not your personal vault. Settings tests download and delete the draw.io add-on, so they need a network connection. A separate test mounts Monaco in Obsidian using browser files copied from its npm package. The tests do not exercise the full draw.io editor.
 
 For a settings-only run on the latest app, build first and use the committed single-worker configuration:
 
@@ -93,12 +93,12 @@ npm run test:e2e -- --spec ./e2e/specs/settings.e2e.ts
 
 The `examples/` folder holds sample inputs:
 
-| Files | Kind |
-| --- | --- |
-| `retain.yaml`, `retain-poc.yaml`, `recall.yaml`, `reflect.yaml` | YAML diagrams |
-| `hindsight-retain.yaml` | Storyboard |
-| `retain.mmd`, `architecture.mmd`, `aws.mmd`, `c4.mmd`, `class.mmd`, `er.mmd`, `gantt.mmd`, `mindmap.mmd`, `shapes.mmd`, `state.mmd` | Text format (Mermaid style) |
-| `activity.puml`, `component.puml`, `gantt.puml` | Text format (PlantUML style) |
+| Files                                                                                                                               | Kind                         |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| `retain.yaml`, `retain-poc.yaml`, `recall.yaml`, `reflect.yaml`                                                                     | YAML diagrams                |
+| `hindsight-retain.yaml`                                                                                                             | Storyboard                   |
+| `retain.mmd`, `architecture.mmd`, `aws.mmd`, `c4.mmd`, `class.mmd`, `er.mmd`, `gantt.mmd`, `mindmap.mmd`, `shapes.mmd`, `state.mmd` | Text format (Mermaid style)  |
+| `activity.puml`, `component.puml`, `gantt.puml`                                                                                     | Text format (PlantUML style) |
 
 The YAML and storyboard examples are rendered by `npm run examples`. See [Exporting diagrams](Exporting-Diagrams). The text examples are not part of that script. Render them with `scripts/render-one.ts`.
 

@@ -21,19 +21,19 @@ source text
 
 ## Module map
 
-| Folder | Responsibility |
-| --- | --- |
-| `src/core/` | The shared diagram types, validation of YAML, default events, timelines, display options (`view.ts`), `src:` embed parsing (`embed.ts`), the starter template |
-| `src/text/` | The text format (Mermaid and PlantUML style). `parse.ts` handles headers and directives. `kinds.ts` handles each diagram kind |
-| `src/story/` | Storyboards: detection, parsing, and the timeline for beats |
-| `src/drawio/` | Reading draw.io files, importing their shapes, and sanitising their SVG |
-| `src/schema/` | The schema for each input format, validation, editor completion, and the fence finder for notes |
-| `src/layout/` | Graph layout (ELK), time-axis layout for Gantt, flexbox layout for storyboards, and fixed layout for draw.io |
-| `src/render/` | SVG output, the frame at a given time, row stacking, and the colour theme |
-| `src/runtime/` | The `Player` (deterministic playback), the mount function with its controls, and the browser entry point |
-| `src/export/` | Standalone SVG and HTML output |
-| `src/monaco/` | Editor support: snippets and the Monaco glue (language providers, theme). Monaco itself is bundled into `main.js` |
-| `src/obsidian/` | The Obsidian plugin: commands, views, dialogs, note language support, and the draw.io helper server |
+| Folder          | Responsibility                                                                                                                                                |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/core/`     | The shared diagram types, validation of YAML, default events, timelines, display options (`view.ts`), `src:` embed parsing (`embed.ts`), the starter template |
+| `src/text/`     | The text format (Mermaid and PlantUML style). `parse.ts` handles headers and directives. `kinds.ts` handles each diagram kind                                 |
+| `src/story/`    | Storyboards: detection, parsing, and the timeline for beats                                                                                                   |
+| `src/drawio/`   | Reading draw.io files, importing their shapes, and sanitising their SVG                                                                                       |
+| `src/schema/`   | The schema for each input format, validation, editor completion, and the fence finder for notes                                                               |
+| `src/layout/`   | Graph layout (ELK), time-axis layout for Gantt, flexbox layout for storyboards, and fixed layout for draw.io                                                  |
+| `src/render/`   | SVG output, the frame at a given time, row stacking, and the colour theme                                                                                     |
+| `src/runtime/`  | The `Player` (deterministic playback), the mount function with its controls, and the browser entry point                                                      |
+| `src/export/`   | Standalone SVG and HTML output                                                                                                                                |
+| `src/monaco/`   | FlowMotion language providers, snippets, and theme integration for the optional Monaco runtime                                                                |
+| `src/obsidian/` | The Obsidian plugin: commands, views, dialogs, note language support, and the draw.io helper server                                                           |
 
 ## Design rules
 

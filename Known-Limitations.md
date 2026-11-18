@@ -1,6 +1,6 @@
 # Known limitations
 
-FlowMotion 0.1.0 is an early release. This page lists what does not work yet, or does not work as well as you might expect.
+This page lists known gaps in FlowMotion features and test coverage.
 
 ## Testing status
 
@@ -22,23 +22,23 @@ FlowMotion 0.1.0 is an early release. This page lists what does not work yet, or
 
 ## Size limits
 
-| Item | Limit |
-| --- | --- |
-| Nodes in a diagram | 200 |
-| Flows (arrows) in a diagram | 400 |
-| Events in a YAML diagram | 1000 |
-| Length of a label | 120 characters |
-| Duration of one step (`%% @duration` or `duration`) | 60000 ms |
-| Elements in a storyboard | 300 |
-| Length of a storyboard beat (`ms`) | 200 to 60000 ms |
-| Length of a storyboard beat, default (`speed`) | 300 to 20000 ms |
+| Item                                                | Limit           |
+| --------------------------------------------------- | --------------- |
+| Nodes in a diagram                                  | 200             |
+| Flows (arrows) in a diagram                         | 400             |
+| Events in a YAML diagram                            | 1000            |
+| Length of a label                                   | 120 characters  |
+| Duration of one step (`%% @duration` or `duration`) | 60000 ms        |
+| Elements in a storyboard                            | 300             |
+| Length of a storyboard beat (`ms`)                  | 200 to 60000 ms |
+| Length of a storyboard beat, default (`speed`)      | 300 to 20000 ms |
 
 A diagram that goes over a limit shows an error. Split a large diagram into two or more smaller ones.
 
 ## Installation
 
 - The current release is installed from its source package. It needs Node.js and a build step, as described in [Getting started](Getting-Started).
-- The draw.io editor is a runtime download that defaults to off. Monaco is built in and turned on with **Code editor**. Both need desktop Obsidian; the text editor is the fallback. See [Settings](Settings#optional-add-ons).
+- draw.io and Monaco are optional downloads for desktop Obsidian. CodeMirror is the default diagram editor, including on mobile. See [Settings](Settings#optional-add-ons).
 
 ## Reporting a problem
 

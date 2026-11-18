@@ -24,6 +24,7 @@ This page explains how to install FlowMotion in your Obsidian vault and confirm 
    ```
 
    FlowMotion is copied to the `.obsidian/plugins/flowmotion` folder inside your vault.
+
 5. Turn on FlowMotion in Obsidian.
    1. Open **Settings**, then **Community plugins**.
    2. Turn off **Restricted mode**, if it is on.
@@ -53,7 +54,7 @@ If the diagram moves, FlowMotion is working. If it does not, see [Troubleshootin
 
 ## Add the draw.io editor
 
-The draw.io editor is optional and off by default. Without it, text, YAML, and storyboard diagrams still work. The Monaco code editor is built in; turn it on with **Code editor** in settings.
+CodeMirror is the default diagram editor. Both **draw.io editor** and **Rich Code Editor (Monaco)** are optional desktop downloads. See [Settings](Settings#optional-add-ons).
 
 1. Open **Settings**, then **FlowMotion**.
 2. Turn on **draw.io editor**.

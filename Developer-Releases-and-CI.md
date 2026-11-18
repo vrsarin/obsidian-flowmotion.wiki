@@ -8,20 +8,20 @@ From the repository root:
 
 ```text
 make release-build
-make release-check TAG=0.1.0
+make release-check TAG=1.0.2
 ```
 
-Replace `0.1.0` with the intended version. `make release-build` runs `npm ci` and builds the plugin. Monaco is bundled into `main.js`; draw.io is not built or published.
+Replace `1.0.2` with the intended version. `make release-build` runs `npm ci` and builds the plugin. Neither optional editor runtime is included in the release.
 
 The files published by the release workflow are:
 
-| File | Purpose |
-| --- | --- |
-| `dist/plugin/main.js` | Core Obsidian plugin |
+| File                        | Purpose                                      |
+| --------------------------- | -------------------------------------------- |
+| `dist/plugin/main.js`       | Core Obsidian plugin                         |
 | `dist/plugin/manifest.json` | Plugin metadata and minimum Obsidian version |
-| `dist/plugin/styles.css` | Plugin styles |
+| `dist/plugin/styles.css`    | Plugin styles                                |
 
-Users turn on **draw.io editor** in settings, and the plugin downloads draw.io from the upstream GitHub release. The release files do not include it. The tag must be plain semver such as `1.0.0` and must equal the `manifest.json` version.
+When users enable an add-on, the plugin downloads draw.io from its upstream GitHub release or Monaco from its pinned npm package. The tag must be plain semver such as `1.0.2` and must equal the `manifest.json` version.
 
 ## Version and artifact checks
 
@@ -52,14 +52,14 @@ The release job does not run the desktop E2E suite; check the separate E2E workf
 
 ## Continuous integration
 
-| Workflow | Trigger | Checks |
-| --- | --- | --- |
-| `lint.yml` - Node.js build | Pushes and pull requests on all branches | Locked install, build, lint, and unit tests on Node 22.x and 24.x |
-| `e2e.yml` - E2E (Obsidian) | Pushes and pull requests on all branches | Desktop smoke and settings tests on Node 22.x with Xvfb |
-| `release.yml` - Release Obsidian plugin | Version-tag pushes | Release build, validation, provenance, and publication |
-| `codeql.yml` - CodeQL Advanced | Pushes and pull requests targeting `main`, plus a weekly schedule | CodeQL analysis of GitHub Actions workflows |
-| `dependency-review.yml` - Dependency review | Pull requests targeting `main` | Dependency-change review |
-| `scorecard.yml` - Repository scorecard | Pushes to `main`, plus a weekly schedule | OpenSSF Scorecard analysis |
+| Workflow                                    | Trigger                                                           | Checks                                                            |
+| ------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `lint.yml` - Node.js build                  | Pushes and pull requests on all branches                          | Locked install, build, lint, and unit tests on Node 22.x and 24.x |
+| `e2e.yml` - E2E (Obsidian)                  | Pushes and pull requests on all branches                          | Desktop smoke and settings tests on Node 22.x with Xvfb           |
+| `release.yml` - Release Obsidian plugin     | Version-tag pushes                                                | Release build, validation, provenance, and publication            |
+| `codeql.yml` - CodeQL Advanced              | Pushes and pull requests targeting `main`, plus a weekly schedule | CodeQL analysis of GitHub Actions workflows                       |
+| `dependency-review.yml` - Dependency review | Pull requests targeting `main`                                    | Dependency-change review                                          |
+| `scorecard.yml` - Repository scorecard      | Pushes to `main`, plus a weekly schedule                          | OpenSSF Scorecard analysis                                        |
 
 The E2E job runs on Ubuntu with a 30-minute job limit. It installs:
 
@@ -76,15 +76,15 @@ On failure, the workflow tries to upload logs under `.obsidian-cache/**/*.log` a
 
 The Makefile provides helpers for GitHub CLI with the `gh-act` extension and Docker:
 
-| Command | Purpose |
-| --- | --- |
-| `make act-install` | Installs or upgrades the extension |
-| `make ci-list` | Lists workflow jobs |
-| `make ci-dry-run` | Dry-runs build and release workflows |
-| `make ci-lint` | Runs the build job; defaults to Node 24.x |
-| `make ci-release-build` | Runs release build steps without publication |
-| `make ci-release-dryrun` | Dry-runs the release workflow |
-| `make ci-all` | Runs build checks, then release build steps |
+| Command                  | Purpose                                      |
+| ------------------------ | -------------------------------------------- |
+| `make act-install`       | Installs or upgrades the extension           |
+| `make ci-list`           | Lists workflow jobs                          |
+| `make ci-dry-run`        | Dry-runs build and release workflows         |
+| `make ci-lint`           | Runs the build job; defaults to Node 24.x    |
+| `make ci-release-build`  | Runs release build steps without publication |
+| `make ci-release-dryrun` | Dry-runs the release workflow                |
+| `make ci-all`            | Runs build checks, then release build steps  |
 
 Use `ACT_NODE=22.x` to select the other build matrix entry. `ACT_RUNNER` selects the Docker runner image; the default is `catthehacker/ubuntu:act-latest`.
 

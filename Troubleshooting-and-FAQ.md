@@ -30,9 +30,9 @@ Change the screen mode, or set `height` or `width`. See [Appearance and backgrou
 
 Turn **draw.io editor** off and on again in FlowMotion settings to download the add-on, then reopen the drawing. If the download fails, the notice names the reason (for example, no network). Check for `<vault>/.obsidian/plugins/flowmotion/drawio/index.html`, then reopen the drawing. See [Settings](Settings#optional-add-ons).
 
-### The diagram editor is a plain text box
+### The diagram editor does not show Monaco suggestions
 
-This is the default when **Code editor** is off. For Monaco syntax help, enable **Code editor** and reopen the editor. Nothing needs downloading. Monaco requires desktop Obsidian. Live preview and note-source language support do not depend on Monaco.
+CodeMirror is the default editor and includes YAML highlighting and a live preview. On desktop, enable [Rich Code Editor (Monaco)](Settings#rich-code-editor-monaco), wait for installation, and reopen the diagram. Note-source language support does not depend on Monaco.
 
 ### The draw.io add-on says "Status: unknown."
 
@@ -69,7 +69,7 @@ For test commands, version coverage, and Linux setup, see [Testing and examples]
 
 ### Does FlowMotion need an internet connection?
 
-Only to install the draw.io add-on. Diagrams, storyboards and the Monaco code editor work offline. FlowMotion does not need an account, and it does not send your diagrams to a cloud service.
+Only to install the optional draw.io or Monaco editor. Diagrams and storyboards work offline, as do the add-ons after installation. FlowMotion does not need an account and does not send your diagrams to a cloud service.
 
 Turning on **draw.io editor** downloads the add-on from the draw.io GitHub releases. After that it works offline.
 

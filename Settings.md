@@ -34,17 +34,24 @@ A diagram can override the background from its own toolbar, or with `paper:` in 
 
 The **Playback controls** row explains the diagram-level controls; it has no toggle or dropdown. Controls are hidden by default. Select the gear button under a diagram to show them, or set `controls: true` in its block.
 
-## Code editor and the draw.io add-on
-
-### Code editor
-
-Turn on **Code editor** to use Monaco's syntax highlighting, completion, hover help, and other editor features in `.flow` files and the edit window. Monaco is built into the plugin, so nothing is downloaded. It works on desktop.
-
-When it is off, a plain text box provides editing and live preview. Note-source diagnostics and suggestions do not depend on this setting.
-
 ## Optional add-ons
 
-The draw.io editor is the only add-on. It is off by default and is not part of the FlowMotion release. FlowMotion downloads it from the [draw.io releases on GitHub](https://github.com/jgraph/drawio/releases) when you turn it on, and deletes it when you turn it off.
+Both add-ons are desktop-only, off by default, and downloaded separately from the FlowMotion release.
+
+### Rich Code Editor (Monaco)
+
+Monaco adds completion, hover help, and navigation in `.flow` files and the edit window.
+
+1. Open **Settings**, then **FlowMotion**.
+2. Turn on **Rich Code Editor (Monaco)**.
+3. Wait for the installation notice.
+4. Reopen the diagram.
+
+Installation requires internet access to download the pinned Monaco Editor package from npm. After installation, Monaco works offline. Without Monaco, CodeMirror provides YAML highlighting, formatting, and a live preview.
+
+### draw.io editor
+
+FlowMotion downloads the editor from the [draw.io releases on GitHub](https://github.com/jgraph/drawio/releases).
 
 1. Open **Settings**, then **FlowMotion**.
 2. Turn on **draw.io editor**.
@@ -52,8 +59,6 @@ The draw.io editor is the only add-on. It is off by default and is not part of t
 4. Reopen the drawing.
 
 The download is the current `draw.war` release, about 42 MB after FlowMotion keeps only the files the editor needs. The files go to `<vault>/.obsidian/plugins/flowmotion/drawio/`.
-
-### draw.io editor
 
 Turn on **draw.io editor** to create and edit `.drawio.flow` drawings on desktop. When it is off, opening a drawing shows an explanation instead of the editor. Existing drawings are not deleted.
 

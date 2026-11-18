@@ -32,7 +32,7 @@ Users turn on **draw.io editor** in settings, and the plugin downloads draw.io f
 - The manifest ID uses lowercase letters, digits, and hyphens, and does not contain `obsidian`.
 - The manifest description ends with a period.
 - `versions.json` maps the release version to the manifest's `minAppVersion`.
-- All four release files exist.
+- All three release files exist.
 
 Keep package metadata consistent when changing versions. Passing this script is a repository release check, not confirmation of acceptance into Obsidian's community catalog.
 
@@ -46,7 +46,7 @@ Keep package metadata consistent when changing versions. Passing this script is 
 4. Push that tag to GitHub.
 5. Check the release workflow and attached files.
 
-`.github/workflows/release.yml` runs on tags matching `*.*.*`. It uses Node 24, lints and runs unit tests, fetches draw.io, builds and packages the artifacts, and validates the tag. It then attests the four artifacts and publishes them with notes from `CHANGELOG.md`.
+`.github/workflows/release.yml` runs on tags matching `*.*.*`. It uses Node 24, lints and runs unit tests, builds the plugin, and validates the tag. It attests the three artifacts and creates a release with notes from `CHANGELOG.md`. If a release already exists for the tag, it uploads the artifacts without changing the release notes or publication state. Upload fails if an asset with the same name already exists; it does not replace existing assets.
 
 The release job does not run the desktop E2E suite; check the separate E2E workflow before publishing.
 

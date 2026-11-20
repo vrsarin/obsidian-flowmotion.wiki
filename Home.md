@@ -18,7 +18,7 @@ FlowMotion turns a short text description of a system, a process, or a flow of d
 
 ## Authoring reference for people and AI tools
 
-Start with the [FlowMotion authoring reference](Authoring-Reference) for the complete YAML keyword tables, defaults, limits, and execution rules. Use the [authoring cookbook](Authoring-Cookbook) for complete complex examples and validation commands. Give both pages to Claude, Codex, Cursor, Copilot, or another coding tool rather than relying on generic Mermaid syntax.
+Start with the [FlowMotion authoring reference](Authoring-Reference) for YAML keywords, defaults, limits, and execution rules. Use the [authoring cookbook](Authoring-Cookbook) for complete examples and validation commands. To generate or edit a diagram with an AI assistant, copy the [AI authoring skill](AI-Authoring-Skill) and the schemas for your FlowMotion version.
 
 The reference labels development features explicitly. Match the documentation and schemas to your installed plugin build.
 

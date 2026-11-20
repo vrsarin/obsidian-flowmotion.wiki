@@ -244,6 +244,8 @@ After validation:
 
 ## Instructions to include with an AI authoring request
 
+For a reusable setup, copy the [AI authoring skill](AI-Authoring-Skill) and its two schema files. For a one-off request, use the prompt below.
+
 > Use the FlowMotion authoring reference and cookbook from the same revision as my plugin build. Prefer storyboard YAML for scene presentation, or event YAML for dependency scheduling. Return a complete `.flow` definition without invented keys or mixed grammars. Preserve existing IDs and embeds when editing. Explain the intended scenes, parallel steps, and responses. Validate with `lintSource` and `buildModel` when a checkout is available, and state what visual verification was performed. If tools are unavailable, say the output is unvalidated. Do not claim compatibility with arbitrary Mermaid or PlantUML syntax.
 
 Give the tool both pages, not only an example screenshot:

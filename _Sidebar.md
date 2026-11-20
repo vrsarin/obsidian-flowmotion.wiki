@@ -13,6 +13,7 @@
 
 - [Authoring reference (people and AI tools)](Authoring-Reference)
 - [Authoring cookbook](Authoring-Cookbook)
+- [AI authoring skill](AI-Authoring-Skill)
 - [Writing diagrams](Writing-Diagrams)
 - [Diagram types](Diagram-Types)
 - [Storyboards](Storyboards)

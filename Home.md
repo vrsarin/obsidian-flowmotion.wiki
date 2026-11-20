@@ -16,6 +16,12 @@ FlowMotion turns a short text description of a system, a process, or a flow of d
 2. [Your first diagram](Your-First-Diagram): create and play a diagram in a note.
 3. [Writing diagrams](Writing-Diagrams): learn the text format that FlowMotion reads.
 
+## Authoring reference for people and AI tools
+
+Start with the [FlowMotion authoring reference](Authoring-Reference) for the complete YAML keyword tables, defaults, limits, and execution rules. Use the [authoring cookbook](Authoring-Cookbook) for complete complex examples and validation commands. Give both pages to Claude, Codex, Cursor, Copilot, or another coding tool rather than relying on generic Mermaid syntax.
+
+The reference labels development features explicitly. Match the documentation and schemas to your installed plugin build.
+
 ## Current status
 
 FlowMotion is at version 1.0.0. Automated tests cover the drawing engine and selected Obsidian desktop workflows, including loading, SVG rendering, settings, and saved preferences. The desktop suite runs against Obsidian 1.4.5, 1.15.1, and latest. It does not cover every editor workflow. Test FlowMotion in a copy of your vault before relying on it for important notes. See [Known limitations](Known-Limitations) and [Testing and examples](Developer-Testing-and-Examples).

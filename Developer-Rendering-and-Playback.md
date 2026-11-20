@@ -1,6 +1,6 @@
 # Rendering and playback
 
-FlowMotion draws a diagram as an SVG, and plays it with a clock. Both the screen and the exported files use the same frame function, so a frame looks the same wherever it is shown.
+FlowMotion draws a diagram as SVG and plays it with a clock. The DOM player and static renderer use the same frame function. Animated SVG uses compiled SMIL tracks; compare it with live playback at matching timestamps when changing rendering behavior.
 
 ## The clock
 
@@ -9,7 +9,7 @@ Playback uses one simulated clock, `t`, in milliseconds. Every visual is a funct
 - `frameAt(model, t)` in `src/render/frame.ts` returns the state of every node, flow, and row at time `t`.
 - `renderSvg` in `src/render/svg.ts` draws that state as SVG.
 
-Because nothing depends on the real time, the player can pause, seek, and step without drift. An exported frame at `t = 1500` is exactly the frame the player shows at 1.5 seconds.
+The player can pause, seek, and step by simulated time. Static frames at `t = 1500` and live playback at 1.5 seconds use the same model state. Theme palettes, CSS transitions, fonts, and SVG-viewer behavior can affect the final pixels.
 
 ## Layers
 
@@ -18,7 +18,7 @@ Because nothing depends on the real time, the player can pause, seek, and step w
 | `render/frame.ts` | Computes the frame for a time. `frameAt` returns the state, and the module sets the fade time for rows (the previous rows stay under the new row until its fade completes) |
 | `render/svg.ts` | Writes the SVG. `renderSvg(model, { idPrefix, theme?, at?, smil?, transparent? })`. The prefix allows several diagrams on one page |
 | `render/rows.ts` | Stacks the rows in a storyboard card. This module is shared by layout and rendering, so both agree on the height of a card |
-| `render/theme.ts` | Colour themes, `light` and `dark`. A theme with literal colours is required for SMIL output |
+| `render/theme.ts` | `light`, `dark`, and the CSS-variable `obsidian` theme. `snapshotObsidianTheme` resolves Obsidian's palette to literal colors for SMIL output |
 | `render/model.ts` | The `Model` type. It is JSON-serializable and has no Obsidian or ELK dependency |
 | `runtime/player.ts` | The `Player` class. It owns the clock and the playback state |
 | `runtime/mount.ts` | Builds the controls and mounts a diagram into a container |
@@ -32,6 +32,7 @@ Because nothing depends on the real time, the player can pause, seek, and step w
 | Method | Effect |
 | --- | --- |
 | `play()` and `pause()` | Start and stop the clock |
+| `playNext(instant?)` | Play to the next storyboard beat/event boundary, then stop; jump there if `instant` is true |
 | `stepForward()` and `stepBack()` | Move to the next or previous event boundary |
 | `seek(t)` | Set the clock, clamped between 0 and the total length |
 | `reset()` | Pause and go to 0 |
@@ -40,6 +41,8 @@ Because nothing depends on the real time, the player can pause, seek, and step w
 | `total` | The length of the timeline, in milliseconds |
 
 When the clock reaches the end, the player either wraps to 0 (`loop`) or stops at the end and marks itself as not playing.
+
+An interval started by `playNext` stops at its target even when looping is enabled. Pausing retains that target for resume; seeking or resetting clears it.
 
 ## Mounting in the page
 
@@ -52,10 +55,13 @@ The controls are:
 - A speed menu. The values are 0.25, 0.5, 1, 2, and 4.
 - The screen mode: Fit, Normal, and Full screen. Normal is not offered when the diagram is on a `.reveal` slide, because it may not fit.
 - The background: default, light, dark, or none. This applies to draw.io drawings.
+- **SVG ↓** downloads the full animated timeline using a standalone palette.
+
+With `model.view.interactive === true`, **Next** is visible outside the expandable controls. Continuous Play/Replay and diagram-click playback are unavailable. Interactive mode suppresses autoplay and stops after each interval.
 
 ### Reduced motion
 
-When the page sets `prefers-reduced-motion: reduce`, `mountModel` seeks to the end and does not start playback. The SVG also disables transitions for boxes under the same media query.
+When the page sets `prefers-reduced-motion: reduce`, ordinary playback initially seeks to the end without autoplay. Interactive mode starts at zero and **Next** jumps to the target boundary. The SVG also disables box transitions under the same media query.
 
 ## Fit and sizing
 

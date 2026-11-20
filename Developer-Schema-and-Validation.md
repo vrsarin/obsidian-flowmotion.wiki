@@ -6,7 +6,7 @@ FlowMotion has three places that describe its formats. They must agree:
 2. **The runtime checks** in the parsers. These decide whether a diagram is valid when it is drawn.
 3. **The editor support** in the plugin. It shows errors while you type, and it offers completion, hover help, rename, and go to definition.
 
-When you add or change a field, update all three.
+When you add or change a field, update all three and the [authoring reference](Authoring-Reference). That reference is the canonical human/AI entry point; parsers and schemas from the matching revision remain the executable evidence.
 
 ## Files
 
@@ -53,7 +53,8 @@ The values below are defined once, in `src/core/types.ts`, and used by both the 
 2. Add the runtime check in the parser (`src/core/parse.ts`, `src/story/parse.ts`). Use the `LIMITS` and the shared values where they apply.
 3. Run `npm run schema`.
 4. Add a test to `test/schema.test.ts` and a parsing test in the matching test file.
-5. Update the user-facing pages in the wiki, and the YAML page.
+5. Update the [authoring reference](Authoring-Reference), the related user-facing topic page, and the cookbook when its examples are affected.
+6. Validate complete cookbook definitions with `lintSource` and `buildModel`; inspect visual output when behavior changes.
 
 ## Error reporting
 

@@ -1,6 +1,18 @@
 # Exporting diagrams
 
-The export writes diagrams as files that open in a web browser, outside Obsidian. It is a developer tool. It is not in the plugin, and you cannot use it from Obsidian. Use it to check the renderer, or to produce files for a document.
+FlowMotion can download an animated SVG from a diagram in Obsidian. Developers can also export static SVG and HTML files with the tools below.
+
+## Download an animated SVG
+
+Select **SVG ↓** on the diagram's control bar. FlowMotion saves the current Obsidian theme colors in the `.svg` file, so the colors do not depend on Obsidian when you open it elsewhere.
+
+The exported SVG uses SMIL animation and plays independently of Obsidian. Playback depends on the viewer's SVG animation support.
+
+The download contains the whole timeline from the beginning, not the current frame or only the visible scene. It repeats independently and does not retain interactive **Next** pauses, the current slider position, or player speed settings. Open it in an SVG-animation-capable browser to check it. Some Markdown hosts or image previews may suppress animation.
+
+The snapshot resolves FlowMotion's Obsidian theme palette. It is not a capture of arbitrary CSS snippets, custom fonts, or the surrounding note. Explicit scene colors are preserved.
+
+There is no GIF export or export configuration keyword. For authoring rules, see the [authoring reference](Authoring-Reference).
 
 ## Output formats
 
@@ -8,7 +20,7 @@ The functions are in `src/export/html.ts`:
 
 | Function | Output | Notes |
 | --- | --- | --- |
-| `animatedSvg(model, theme)` | An SVG that animates by itself | Uses SMIL, so the theme must use literal colours. `theme` is `light` or `dark` |
+| `animatedSvg(model, theme)` | An SVG that animates by itself | Uses SMIL. Pass `light`, `dark`, or a concrete palette with resolved colors |
 | `staticSvg(model, theme, at)` | An SVG with no movement | `at` is the time shown. The default is the idle state, before anything runs |
 | `standaloneHtml(models, runtimeJs, css, title, theme)` | One HTML page with the controls | Embeds the runtime bundle (`dist/flowmotion-runtime.js`) and the stylesheet |
 

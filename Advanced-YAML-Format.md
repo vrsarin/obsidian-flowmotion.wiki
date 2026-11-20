@@ -1,8 +1,8 @@
 # Advanced: YAML format
 
-Most people do not need this page. Use the YAML format when the text format is not enough, for example when you want to control the position of each node, the colour of each arrow, or the exact order of events.
+Use event YAML when you need explicit dependencies, branching, waiting, or process durations. Layout is automatic; YAML does not expose per-node coordinates. For narrated scenes and per-scene visibility or colors, use a [storyboard](Storyboards).
 
-The text format and the YAML format describe the same kinds of things, so you can use either one.
+This page is an introduction. The [authoring reference](Authoring-Reference#event-diagram-keyword-reference) is the complete keyword catalog for people and AI tools. The [cookbook](Authoring-Cookbook#parallel-events-with-a-join-and-a-branch) provides a complete fork/join/branch example.
 
 ## Example
 
@@ -20,12 +20,12 @@ flows:
 
 ## Node shapes
 
-`rect`, `round`, `stadium`, `diamond`, `circle`, `cylinder`, `hexagon`, `subroutine`, and `parallelogram`.
+`rect`, `round`, `stadium`, `diamond`, `circle`, `cylinder`, `hexagon`, `subroutine`, `parallelogram`, `start`, `end`, `bar`, and `class`.
 
 ## Lines and arrowheads
 
 - `line`: `solid`, `dotted`, or `thick`.
-- `head` and `tail`: `none`, `arrow`, `circle`, or `cross`.
+- `head` and `tail`: `none`, `arrow`, `circle`, `cross`, `triangle`, `diamond`, or `diamond-filled`.
 
 ## Events
 
@@ -38,12 +38,14 @@ By default, every node runs once, and every arrow carries one packet, in the ord
 | `emit` | Node | Sends output |
 | `complete` | Node | Finishes the node |
 | `wait` | Node | Waits until all the events listed in `until:` have finished |
-| `join` | Sync point | Waits for all inputs |
-| `fork` | Sync point | Splits into parallel paths |
+| `join` | Sync point | Waits for all live inputs; continues if at least one path was taken |
+| `fork` | Sync point | Dependency marker for parallel child events |
 | `branch` | Node | Takes the events listed in `select:`. The others are skipped |
 
 - Use `after` to declare that one step depends on another.
 - Use `fail: true` to end a process in an error state.
+- Events without dependencies run concurrently; list order does not serialize them.
+- An omitted or empty `events` list enables automatic graph animation.
 
 ## Layout and connectors
 
@@ -82,7 +84,7 @@ animation: { autoplay: true, loop: true, speed: 1 }
 ## Events for sync points
 
 - `wait` (on a node) waits until every event listed in `until:` has finished.
-- `fork` splits one packet into parallel paths. `join` waits for every input before it continues.
+- `fork` is a dependency marker. Its dependent events can start together; it does not create packets by itself. `join` waits for live predecessor events.
 - `branch` (on a node) takes the events listed in `select:`. The other events are skipped.
 
 Use `after:` to show that a step must wait for another event, and `duration:` to set how long a step takes, in milliseconds (up to 60000).

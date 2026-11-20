@@ -11,6 +11,8 @@
 
 ### Creating diagrams
 
+- [Authoring reference (people and AI tools)](Authoring-Reference)
+- [Authoring cookbook](Authoring-Cookbook)
 - [Writing diagrams](Writing-Diagrams)
 - [Diagram types](Diagram-Types)
 - [Storyboards](Storyboards)
@@ -25,6 +27,7 @@
 - [draw.io drawings](Drawio-Drawings)
 - [Presentations](Presentations)
 - [Settings](Settings)
+- [Exporting diagrams](Exporting-Diagrams)
 
 ## Developer Guide
 

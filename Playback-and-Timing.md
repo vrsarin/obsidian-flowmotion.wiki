@@ -4,12 +4,12 @@ This page explains how to play, pause, and control a diagram, and how to set the
 
 ## Play and pause
 
-- Click the diagram to play or pause it.
-- Diagrams start automatically. To change this, turn off **Autoplay** in the FlowMotion settings. The [YAML format](Advanced-YAML-Format) also lets a single diagram opt out.
+- In ordinary playback, click the diagram to play or pause it.
+- Diagrams normally start automatically. To change this, turn off **Autoplay** in the FlowMotion settings. The [YAML format](Advanced-YAML-Format) also lets a single diagram opt out. Interactive mode waits for **Next** instead.
 
 ## Playback controls
 
-Select the **⚙** button under a diagram to show the controls. Select it again to hide them. The controls are hidden by default.
+Select the **⚙** button in a diagram's toolbar to show the playback controls. Select it again to hide them. These controls are hidden by default. The toolbar also includes **SVG ↓** for animated export and, in interactive mode, **Next**.
 
 | Control | What it does |
 | --- | --- |
@@ -23,9 +23,26 @@ Select the **⚙** button under a diagram to show the controls. Select it again 
 
 To show the controls every time, add `controls: true` to the diagram block. See [Reusing diagrams](Reusing-Diagrams#display-options) for the other display options.
 
+## Interactive playback
+
+Add `interactive: true` to a storyboard or its `src:` block to wait for a button press before each beat:
+
+````markdown
+```flowmotion
+src: ./story.flow
+interactive: true
+```
+````
+
+Select **Next** to play one beat and pause at the next beat boundary. The next beat's initial appearance and caption can appear at that boundary, but its animation waits for the next click. For other diagrams, **Next** plays to the next event boundary. Open the playback controls to reset or seek. Interactive mode does not autoplay or loop. With reduced motion enabled, **Next** jumps to the boundary instead of animating.
+
+All edges in one storyboard beat animate together. The final beat includes the playback tail. **Next** replaces continuous Play/Replay in interactive mode; the step buttons still move through event boundaries. See the [authoring reference](Authoring-Reference#playback-and-export-are-different-outputs) for exact behavior.
+
+Animated SVG downloads do not contain interactive controls or pauses. See [Exporting diagrams](Exporting-Diagrams).
+
 ## Timing and playback settings
 
-You control the timing with comments in the diagram. A comment starts with `%%`, so other tools ignore it.
+For text DSL diagrams, use the comments below. A comment starts with `%%`, so other tools ignore it. Event YAML uses `duration` and `animation.speed`; storyboards use `ms` and top-level `speed` (beat duration, not a multiplier).
 
 | Comment | Effect |
 | --- | --- |
@@ -57,7 +74,7 @@ Open **Settings**, then **FlowMotion**, and choose **Default speed**. The defaul
 
 ## Reduced motion
 
-If your computer is set to reduce motion, FlowMotion shows the finished diagram and does not start it on its own. To watch the animation, show the playback controls and select **↻ Replay**.
+If your computer is set to reduce motion, FlowMotion shows the finished diagram and does not start it on its own. To watch the animation, show the playback controls and select **↻ Replay**. Interactive playback instead starts at the beginning and advances without animation.
 
 To change this behaviour, turn off the reduce-motion option in your operating system's accessibility settings.
 

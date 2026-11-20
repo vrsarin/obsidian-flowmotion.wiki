@@ -12,13 +12,17 @@ This page lists known gaps in FlowMotion features and test coverage.
 
 ## Diagrams
 
-- An arrow cannot point to a whole group. Point it to a node inside the group instead.
+- Text graphs and event YAML flows cannot target whole groups. Storyboard arrow endpoints can reference cards or groups.
 - Feedback loops are drawn, but they animate only once.
 - Click links work only in flowcharts.
 - Notes, and `loop` or `alt` blocks, are accepted but not shown.
 - In dense diagrams, arrows can overlap.
 - Some diagram types are not supported. See [Diagram types](Diagram-Types#not-supported-yet).
 - In the YAML format, branches follow the paths you write. FlowMotion does not calculate them from data.
+- Animated SVG exports use SMIL and depend on viewer support. They repeat independently and do not retain interactive pauses or player state. GIF export is unavailable.
+- The export snapshots the theme palette, not arbitrary CSS snippets or custom fonts.
+
+For format-specific rules and fields accepted without behavior, use the [authoring reference](Authoring-Reference).
 
 ## Size limits
 
